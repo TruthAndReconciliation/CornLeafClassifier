@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "corn-leaf-classifier"
+version = "0.1.0"
+description = "EfficientNet-B0 image classifier for four corn leaf health classes"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.6,<3",
+    "torchvision>=0.21,<1",
+    "Pillow>=10,<15",
+]
+keywords = ["computer-vision", "pytorch", "efficientnet", "corn", "image-classification"]
+
+[project.scripts]
+corn-leaf = "corn_leaf_classifier.cli:main"
+
+[project.urls]
+Repository = "https://github.com/TruthAndReconciliation/CornLeafClassifier"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+corn_leaf_classifier = ["models/*.pt"]
